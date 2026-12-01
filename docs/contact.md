@@ -1,0 +1,4 @@
+## Contact
+
+<ContactInfo />
+<ContactForm />

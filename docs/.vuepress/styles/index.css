@@ -1,3 +1,4 @@
+@import "tailwindcss";
 /* @tailwind base;
 @tailwind components;
 @tailwind utilities; */
@@ -20,4 +21,16 @@
   --vp-c-brand: #5eead4;
   --vp-c-brand-hover: #2dd4bf;
   --vp-c-brand-bg: #14b8a6;
+}
+
+body {
+  line-height: 1.875;
+}
+
+#about {
+  margin-bottom: 35px;
+}
+
+[vp-container].landing-customize {
+  /* background-color: #14b8a6; */
 }

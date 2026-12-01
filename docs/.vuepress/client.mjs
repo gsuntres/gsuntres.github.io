@@ -1,6 +1,7 @@
 import { defineClientConfig } from 'vuepress/client'
 import { addLocale, useLocale } from 'ttag'
 import ElementPlus from 'element-plus'
+import { ID_INJECTION_KEY } from 'element-plus'
 import ContactInfo from './components/ContactInfo.vue'
 import ContactForm from './components/ContactForm.vue'
 import greek from './components/i18n/el.po.json'
@@ -12,7 +13,6 @@ export default defineClientConfig({
         addLocale('el', greek)
         
         const setLocaleFromPath = (path) => {
-            console.log('**PATH', path)
             const isGreek = (path === '/el' || path.startsWith('/el/'))
             useLocale(isGreek ? 'el' : 'en')
         }
@@ -25,6 +25,10 @@ export default defineClientConfig({
         })
 
         app.use(ElementPlus)
+        app.provide(ID_INJECTION_KEY, {
+            prefix: 1024,
+            current: 0
+        })
         app.component('ContactInfo', ContactInfo)
         app.component('ContactForm', ContactForm)
     }

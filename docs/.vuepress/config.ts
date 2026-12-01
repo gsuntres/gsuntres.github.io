@@ -3,6 +3,7 @@ import { defaultTheme } from '@vuepress/theme-default'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { seoPlugin } from '@vuepress/plugin-seo'
 import { googleAnalyticsPlugin } from '@vuepress/plugin-google-analytics'
+import tailwindcss from '@tailwindcss/vite'
 // import { visualizer } from 'rollup-plugin-visualizer'
 
 export default defineUserConfig({
@@ -11,7 +12,7 @@ export default defineUserConfig({
     '/': {
       lang: 'en',
       title: 'GEORGE SUNTRES',
-      description: 'Software Engineer, George Suntres, Athens, Greece'
+      description: 'Software Engineer in Athens'
     },
     '/el/': {
       lang: 'el',
@@ -20,20 +21,26 @@ export default defineUserConfig({
     }
   },
   theme: defaultTheme({
+    colorMode: 'light',
+    colorModeSwitch: false,
     locales: {
       '/el/': {
+        selectLanguageName: 'Ελληνικά',
+        selectLanguageText: 'Ελληνικά',
         navbar: [
           { text: 'Αρχή', link: '/el/'}, 
-          { text: 'Σχετικά', link: '/el/about' }, 
           { text: 'Υπηρεσίες', link: '/el/services' }, 
+          { text: 'Σχετικά', link: '/el/about' }, 
           { text: 'Επικοινωνία', link: '/el/contact'}
         ]
       },
       '/': {
+        selectLanguageName: 'English',
+        selectLanguageText: 'English',
         navbar: [
           { text: 'Home', link: '/' }, 
-          { text: 'About', link: '/about' }, 
           { text: 'Services', link: '/services' }, 
+          { text: 'About', link: '/about' }, 
           { text: 'Contact', link: '/contact' }
         ]
       }
@@ -49,7 +56,8 @@ export default defineUserConfig({
       },
       ssr: {
          noExternal: [ /\.css$/ ]
-      }
+      },
+      plugins: [tailwindcss()]
     }
   }),
   plugins:[
