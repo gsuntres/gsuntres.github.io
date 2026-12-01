@@ -18,6 +18,26 @@ export default defineClientConfig({
         }
 
         setLocaleFromPath(router.currentRoute.value.path)
+
+        //
+        if (typeof window === 'undefined') return
+
+        router.isReady().then(() => {
+            if (router.currentRoute.value.path !== '/') return
+
+            const key = 'visited-root'
+            const firstVisit = localStorage.getItem(key) === null
+            const greekPreferred = navigator.languages.some((language) =>
+                /^el(?:-|$)/i.test(language),
+            )
+
+            localStorage.setItem(key, '1')
+
+            if (firstVisit || greekPreferred) {
+                window.location.replace('/el/')
+            }
+        })
+        //
         
         router.afterEach((to) => setLocaleFromPath(to.path))
         router.onError((err) => {
